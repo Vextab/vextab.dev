@@ -139,12 +139,15 @@ h2 {
   margin: 0 0 8px;
 }
 
+/* Minst 48 px hög, som tryckytorna i apparna (C:\Vextab\docs\ui-standard.md) */
 .store {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   background: var(--accent-soft);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 16px;
+  padding: 0 20px;
   font-weight: 600;
   text-decoration: none;
 }
