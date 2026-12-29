@@ -19,7 +19,7 @@
 
   <main class="wrap policy">
     <h1>Integritetspolicy för Såtid</h1>
-    <p class="meta">Gäller från 23 december 2026</p>
+    <p class="meta">Gäller från 30 december 2026</p>
 
     <p class="summary"><strong>Kort sagt:</strong> Såtid har inget konto, och Vextab tar inte emot några uppgifter från appen. Din journal sparas i appen på din telefon och följer med i Androids säkerhetskopia till ditt eget Google-konto om du har den påslagen. Appen hämtar väder från SMHI, och gratisversionen visar reklam från Google AdMob, som kan samla in uppgifter.</p>
 
@@ -29,6 +29,7 @@
     <h2>Inget konto och ingen egen server</h2>
     <p>Appen har inget konto och ingen inloggning. Vextab har ingen egen server för appen och tar inte emot några uppgifter från den.</p>
     <p>Appen använder internet för att hämta väderprognosen från SMHI och, i gratisversionen, för att visa reklam från Google AdMob. Köp av Premium sker genom Google Play. Vad som skickas står i avsnitten nedan.</p>
+    <p>Bilderna på växterna är gjorda med AI och följer med i appen, så de hämtas inte från internet.</p>
 
     <h2>Din journal</h2>
     <p>Dina anteckningar, datum, skördar och foton sparas i appens egen lagring på telefonen. Vextab tar aldrig emot dem, och appen skickar dem ingenstans. Har du Androids säkerhetskopiering påslagen följer de med i den – se avsnittet om säkerhetskopiering.</p>
@@ -37,6 +38,11 @@
     <h2>Väder från SMHI</h2>
     <p>Appen hämtar väderprognosen från SMHI (adressen <code>opendata-download-metfcst.smhi.se</code>). Med förfrågan skickas koordinaterna för den ort du har valt i appen, med tre decimaler. Det är ortens koordinater, inte telefonens position.</p>
     <p>Inga personuppgifter skickas, men SMHI ser telefonens IP-adress, precis som alla webbtjänster gör. Den senaste prognosen sparas på telefonen och används i högst en timme.</p>
+
+    <h2>Notiser (valfritt)</h2>
+    <p>Från version 1.1 kan appen skicka två notiser: <strong>månadens påminnelse</strong> och <strong>frostvarning</strong>. Båda är av tills du slår på dem under Inställningar, och först då frågar telefonen om appen får skicka notiser. Notiserna skapas på telefonen. Appen använder inga push-tjänster, och Vextab får inte veta något om dem.</p>
+    <p>Är frostvarningen på hämtar appen prognosen från SMHI en gång om dagen i bakgrunden, även när appen inte är öppen. Det sker april–oktober i Syd- och Mellansverige och maj–september i Norra Sverige och Norrlands inland. Samma uppgifter skickas som när vädret visas i appen: bara koordinaterna för den ort du har valt, och SMHI ser telefonens IP-adress.</p>
+    <p>Appen får veta när telefonen har startats om, bara för att notiserna ska fortsätta fungera. Slår du av båda notiserna slutar bakgrundsjobbet.</p>
 
     <h2>Plats (valfritt)</h2>
     <p>Appen begär bara <strong>ungefärlig plats</strong>, aldrig exakt plats, och bara när du trycker på <strong>Använd min position</strong> i ortväljaren. Positionen hämtas genom telefonens platstjänst (Google Play-tjänster) och används på telefonen för att föreslå närmaste ort i appens lista. Appen sparar aldrig positionen och skickar den aldrig någonstans.</p>
@@ -54,6 +60,9 @@
     <h2>Premium</h2>
     <p>Premium är ett engångsköp som görs genom Google Play (Google Play Billing). Köpet hanteras av Google Play. Vextab ser eller sparar inga köp- eller betaluppgifter.</p>
 
+    <h2>Betyg</h2>
+    <p>Från version 1.1 kan appen en gång visa Google Plays egen betygsruta. Betyget lämnas till Google Play, och appen får inte veta om eller vad du svarar. För att inte fråga för tidigt räknar appen, på telefonen, hur många dagar den har använts.</p>
+
     <h2>Länkar</h2>
     <p>”Läs mer” öppnar sidor på <code>sv.wikipedia.org</code> i telefonens webbläsare. Appen har ingen inbyggd webbläsare.</p>
 
@@ -63,20 +72,24 @@
       <li><strong>Google Mobile Ads</strong> (AdMob, med Googles samtyckesruta) – reklamen i gratisversionen.</li>
       <li><strong>Google Play Billing</strong> – köpet av Premium.</li>
       <li><strong>Google Play-tjänsternas platsfunktion</strong> – bara för ”Använd min position”.</li>
+      <li><strong>Google Plays betygsruta</strong> – för att kunna lämna ett betyg.</li>
     </ul>
 
     <h2>Behörigheter i Android</h2>
     <ul>
-      <li><strong>Internet</strong> (<code>INTERNET</code>) – för väderprognosen och reklamen.</li>
+      <li><strong>Internet</strong> (<code>INTERNET</code>) – för väderprognosen, även i bakgrunden om frostvarningen är på, och för reklamen.</li>
       <li><strong>Ungefärlig plats</strong> (<code>ACCESS_COARSE_LOCATION</code>) – bara när du trycker på ”Använd min position”.</li>
       <li><strong>Reklam-id</strong> (<code>AD_ID</code>) – används av AdMob.</li>
       <li><strong>Köp</strong> (<code>BILLING</code>) – köpet av Premium genom Google Play.</li>
-      <li><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> och <code>ACCESS_NETWORK_STATE</code> – används av reklambiblioteket, de två första för dess bakgrundsjobb.</li>
+      <li><strong>Notiser</strong> (<code>POST_NOTIFICATIONS</code>) – bara om du slår på en notis.</li>
+      <li><strong>Start av telefonen</strong> (<code>RECEIVE_BOOT_COMPLETED</code>) – bara för att notiserna ska fortsätta fungera efter en omstart.</li>
+      <li><strong>Vibration</strong> (<code>VIBRATE</code>) – för notiserna.</li>
+      <li><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SHORT_SERVICE</code> och <code>ACCESS_NETWORK_STATE</code> – används av reklambiblioteket och av biblioteken för notiser, till exempel för jobb i bakgrunden.</li>
     </ul>
     <p>Appen har ingen behörighet till exakt plats, foton eller kamera.</p>
 
     <h2>Delning med tredje part</h2>
-    <p>Vextab delar inga uppgifter med någon, eftersom vi inte tar emot några. De tjänster som appen eller telefonen kontaktar direkt är SMHI (väder) och Google (reklam, köp, platstjänsten och säkerhetskopieringen om du har den påslagen), enligt avsnitten ovan.</p>
+    <p>Vextab delar inga uppgifter med någon, eftersom vi inte tar emot några. De tjänster som appen eller telefonen kontaktar direkt är SMHI (väder) och Google (reklam, köp, platstjänsten, betygsrutan och säkerhetskopieringen om du har den påslagen), enligt avsnitten ovan.</p>
 
     <h2>Radera din information</h2>
     <p>Appens data tas bort från telefonen när du avinstallerar appen. En säkerhetskopia i ditt Google-konto kan ligga kvar enligt Googles regler.</p>
