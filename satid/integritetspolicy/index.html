@@ -39,28 +39,35 @@
 
     <h2>Inget konto och ingen egen server</h2>
     <p>Appen har inget konto och ingen inloggning. Vextab har ingen egen server för appen och tar inte emot några uppgifter från den.</p>
-    <p>Appen använder internet för att hämta väderprognosen från SMHI och, i gratisversionen, för att visa reklam från Google AdMob. Köp av Premium sker genom Google Play. Vad som skickas står i avsnitten nedan.</p>
+    <p>Appen använder internet för att hämta väder från SMHI och, i gratisversionen, för att visa reklam från Google AdMob. Köp av Premium sker genom Google Play. Vad som skickas står i avsnitten nedan.</p>
     <p>Bilderna på växterna är gjorda med AI och följer med i appen, så de hämtas inte från internet.</p>
 
     <h2>Din journal</h2>
     <p>Dina anteckningar, datum, skördar och foton sparas i appens egen lagring på telefonen. Vextab tar aldrig emot dem, och appen skickar dem ingenstans. Har du Androids säkerhetskopiering påslagen följer de med i den – se avsnittet om säkerhetskopiering.</p>
     <p>Foton väljer du med Androids fotoväljare, så appen får bara de bilder du själv väljer, eller tar med telefonens kameraapp. Appen har ingen behörighet till dina foton eller till kameran.</p>
+    <p>Från version 1.2 finns också en <strong>frölåda</strong>. Det du skriver in om dina fröpåsar sparas på samma sätt: i appens egen lagring på telefonen och i Androids säkerhetskopiering om du har den påslagen. Vextab tar aldrig emot det.</p>
 
     <h2>Väder från SMHI</h2>
     <p>Appen hämtar väderprognosen från SMHI (adressen <code>opendata-download-metfcst.smhi.se</code>). Med förfrågan skickas koordinaterna för den ort du har valt i appen, med tre decimaler. Det är ortens koordinater, inte telefonens position.</p>
     <p>Inga personuppgifter skickas, men SMHI ser telefonens IP-adress, precis som alla webbtjänster gör. Den senaste prognosen sparas på telefonen och används i högst en timme.</p>
+    <p>Från version 1.2 ger appen <strong>vattentips</strong>. När fliken <strong>Nu?</strong> visas i maj–augusti hämtar appen den senaste veckans regn från SMHI (adressen <code>opendata-download-metobs.smhi.se</code>), normalt högst en gång om dagen. Bara numret på mätstationen närmast den ort du har valt skickas, och SMHI ser telefonens IP-adress. Summan sparas på telefonen till nästa dag.</p>
 
     <h2>Notiser (valfritt)</h2>
     <p>Från version 1.1 kan appen skicka två notiser: <strong>månadens påminnelse</strong> och <strong>frostvarning</strong>. Båda är av tills du slår på dem under Inställningar, och först då frågar telefonen om appen får skicka notiser. Notiserna skapas på telefonen. Appen använder inga push-tjänster, och Vextab får inte veta något om dem.</p>
     <p>Är frostvarningen på hämtar appen prognosen från SMHI en gång om dagen i bakgrunden, även när appen inte är öppen. Det sker april–oktober i Syd- och Mellansverige och maj–september i Norra Sverige och Norrlands inland. Samma uppgifter skickas som när vädret visas i appen: bara koordinaterna för den ort du har valt, och SMHI ser telefonens IP-adress.</p>
-    <p>Appen får veta när telefonen har startats om, bara för att notiserna ska fortsätta fungera. Slår du av båda notiserna slutar bakgrundsjobbet.</p>
+    <p>Appen får veta när telefonen har startats om, bara för att notiserna och widgeten ska fortsätta fungera. Slår du av båda notiserna slutar bakgrundsjobbet, om du inte har widgeten på hemskärmen (se nästa avsnitt).</p>
+
+    <h2>Widget på hemskärmen (valfritt)</h2>
+    <p>Från version 1.2 kan du lägga appens widget på telefonens hemskärm. Den visar månadens sysslor och nattens frost.</p>
+    <p>Finns widgeten på hemskärmen hämtar appen prognosen från SMHI en gång om dagen i bakgrunden, under samma månader som för frostvarningen och även om notiserna är av. Bara koordinaterna för den ort du har valt skickas, och SMHI ser telefonens IP-adress. Har du både widgeten och frostvarningen på görs en gemensam hämtning.</p>
+    <p>Tar du bort widgeten från hemskärmen slutar hämtningen i bakgrunden, om frostvarningen är av.</p>
 
     <h2>Plats (valfritt)</h2>
     <p>Appen begär bara <strong>ungefärlig plats</strong>, aldrig exakt plats, och bara när du trycker på <strong>Använd min position</strong> i ortväljaren. Positionen hämtas genom telefonens platstjänst (Google Play-tjänster) och används på telefonen för att föreslå närmaste ort i appens lista. Appen sparar aldrig positionen och skickar den aldrig någonstans.</p>
 
     <h2>Androids säkerhetskopiering</h2>
-    <p>Om du har Androids säkerhetskopiering påslagen följer appens data – journalen med foton och dina inställningar – med i telefonens säkerhetskopia till ditt eget Google-konto, och till en ny telefon när du byter. Det sköts av Android och Google, inte av Vextab, och kan stängas av i telefonens inställningar.</p>
-    <p>Google har en gräns på 25 MB per app. Journalen och inställningarna tas med först; foton tas med, de nyaste först, så länge de ryms inom gränsen.</p>
+    <p>Om du har Androids säkerhetskopiering påslagen följer appens data – journalen med foton, frölådan och dina inställningar – med i telefonens säkerhetskopia till ditt eget Google-konto, och till en ny telefon när du byter. Det sköts av Android och Google, inte av Vextab, och kan stängas av i telefonens inställningar.</p>
+    <p>Google har en gräns på 25 MB per app. Journalen, frölådan och inställningarna tas med först; foton tas med, de nyaste först, så länge de ryms inom gränsen.</p>
 
     <h2>Reklam i gratisversionen</h2>
     <p>Gratisversionen visar reklam från Google AdMob: en banner och ibland en helskärmsannons. Premium tar bort all reklam.</p>
@@ -88,14 +95,14 @@
 
     <h2>Behörigheter i Android</h2>
     <ul>
-      <li><strong>Internet</strong> (<code>INTERNET</code>) – för väderprognosen, även i bakgrunden om frostvarningen är på, och för reklamen.</li>
+      <li><strong>Internet</strong> (<code>INTERNET</code>) – för vädret, även i bakgrunden om frostvarningen är på eller om widgeten finns på hemskärmen, och för reklamen.</li>
       <li><strong>Ungefärlig plats</strong> (<code>ACCESS_COARSE_LOCATION</code>) – bara när du trycker på ”Använd min position”.</li>
       <li><strong>Reklam-id</strong> (<code>AD_ID</code>) – används av AdMob.</li>
       <li><strong>Köp</strong> (<code>BILLING</code>) – köpet av Premium genom Google Play.</li>
       <li><strong>Notiser</strong> (<code>POST_NOTIFICATIONS</code>) – bara om du slår på en notis.</li>
-      <li><strong>Start av telefonen</strong> (<code>RECEIVE_BOOT_COMPLETED</code>) – bara för att notiserna ska fortsätta fungera efter en omstart.</li>
+      <li><strong>Start av telefonen</strong> (<code>RECEIVE_BOOT_COMPLETED</code>) – bara för att notiserna och widgeten ska fortsätta fungera efter en omstart.</li>
       <li><strong>Vibration</strong> (<code>VIBRATE</code>) – för notiserna.</li>
-      <li><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SHORT_SERVICE</code> och <code>ACCESS_NETWORK_STATE</code> – används av reklambiblioteket och av biblioteken för notiser, till exempel för jobb i bakgrunden.</li>
+      <li><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SHORT_SERVICE</code> och <code>ACCESS_NETWORK_STATE</code> – används av reklambiblioteket och av biblioteken för notiser och för jobb i bakgrunden.</li>
     </ul>
     <p>Appen har ingen behörighet till exakt plats, foton eller kamera.</p>
 
