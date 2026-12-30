@@ -17,6 +17,7 @@
   <meta property="og:image:alt" content="Vextab">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="sv" href="https://vextab.dev/satid/integritetspolicy/">
   <link rel="alternate" hreflang="en" href="https://vextab.dev/en/satid/privacy-policy/">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -49,7 +50,7 @@
 
     <h2>Väder från SMHI</h2>
     <p>Appen hämtar väderprognosen från SMHI (adressen <code>opendata-download-metfcst.smhi.se</code>). Med förfrågan skickas koordinaterna för den ort du har valt i appen, med tre decimaler. Det är ortens koordinater, inte telefonens position.</p>
-    <p>Inga personuppgifter skickas, men SMHI ser telefonens IP-adress, precis som alla webbtjänster gör. Den senaste prognosen sparas på telefonen och används i högst en timme.</p>
+    <p>Inga personuppgifter skickas, men SMHI ser telefonens IP-adress, precis som alla webbtjänster gör. Den senaste prognosen sparas på telefonen och används i appen i högst en timme.</p>
     <p>Från version 1.2 ger appen <strong>vattentips</strong>. När fliken <strong>Nu?</strong> visas i maj–augusti hämtar appen den senaste veckans regn från SMHI (adressen <code>opendata-download-metobs.smhi.se</code>), oftast en gång om dagen. Har SMHI inte lagt ut gårdagens värde än frågar appen igen, tidigast efter två timmar. Bara numret på mätstationen närmast den ort du har valt skickas, och SMHI ser telefonens IP-adress. Summan sparas på telefonen till nästa dag.</p>
 
     <h2>Notiser (valfritt)</h2>
@@ -59,7 +60,7 @@
 
     <h2>Widget på hemskärmen (valfritt)</h2>
     <p>Från version 1.2 kan du lägga appens widget på telefonens hemskärm. Den visar månadens sysslor och nattens frost.</p>
-    <p>Finns widgeten på hemskärmen hämtar appen prognosen från SMHI en gång om dagen i bakgrunden, under samma månader som för frostvarningen och även om notiserna är av. Bara koordinaterna för den ort du har valt skickas, och SMHI ser telefonens IP-adress. Har du både widgeten och frostvarningen på görs en gemensam hämtning.</p>
+    <p>Finns widgeten på hemskärmen hämtar appen prognosen från SMHI en gång om dagen i bakgrunden, under samma månader som för frostvarningen och även om notiserna är av. Bara koordinaterna för den ort du har valt skickas, och SMHI ser telefonens IP-adress. Har du både widgeten och frostvarningen på görs en gemensam hämtning. Nattens lägsta temperatur sparas på telefonen och visas på widgeten till klockan 9 nästa morgon.</p>
     <p>Tar du bort widgeten från hemskärmen slutar hämtningen i bakgrunden, om frostvarningen är av.</p>
 
     <h2>Plats (valfritt)</h2>
@@ -71,12 +72,13 @@
 
     <h2>Reklam i gratisversionen</h2>
     <p>Gratisversionen visar reklam från Google AdMob: en banner och ibland en helskärmsannons. Premium tar bort all reklam.</p>
+    <p>Varje gång gratisversionen startar frågar appen Googles samtyckestjänst vad som gäller för dig. Då skickas bland annat uppgifter om telefonen och din IP-adress till Google.</p>
     <p>Innan den första annonsen visas får du som befinner dig inom EES eller i Storbritannien välja i Googles samtyckesruta. Du kan ändra ditt val i appen under Inställningar → <strong>Integritetsval för reklam</strong>.</p>
     <p>AdMob använder telefonens reklam-id och kan samla in uppgifter enligt Googles policy. Läs mer hos Google: <a href="https://policies.google.com/technologies/partner-sites?hl=sv">Så använder Google information från webbplatser eller appar som använder Googles tjänster</a>.</p>
     <p>Androids ”Privacy Sandbox”-behörigheter (<code>ACCESS_ADSERVICES_*</code>) är bortvalda i appen.</p>
 
     <h2>Premium</h2>
-    <p>Premium är ett engångsköp som görs genom Google Play (Google Play Billing). Köpet hanteras av Google Play. Vextab ser eller sparar inga köp- eller betaluppgifter.</p>
+    <p>Premium är ett engångsköp som görs genom Google Play (Google Play Billing). Betalningen hanteras av Google Play, och vi får aldrig dina kort- eller bankuppgifter. I Google Plays utvecklarkonsol kan vi däremot se själva köpet, till exempel ordernummer, vara, pris och skatt, och använda det till exempel för återbetalningar.</p>
 
     <h2>Betyg</h2>
     <p>Från version 1.1 kan appen en gång visa Google Plays egen betygsruta. Betyget lämnas till Google Play, och appen får inte veta om eller vad du svarar. För att inte fråga för tidigt räknar appen, på telefonen, hur många dagar den har använts.</p>
@@ -107,13 +109,31 @@
     <p>Appen har ingen behörighet till exakt plats, foton eller kamera.</p>
 
     <h2>Delning med tredje part</h2>
-    <p>Vextab delar inga uppgifter med någon, eftersom vi inte tar emot några. De tjänster som appen eller telefonen kontaktar direkt är SMHI (väder) och Google (reklam, köp, platstjänsten, betygsrutan och säkerhetskopieringen om du har den påslagen), enligt avsnitten ovan.</p>
+    <p>Vextab tar inte emot några uppgifter från appen och har därför inga sådana att dela med någon. De tjänster som appen eller telefonen kontaktar direkt är SMHI (väder) och Google (reklam, köp, platstjänsten, betygsrutan och säkerhetskopieringen om du har den påslagen), enligt avsnitten ovan.</p>
+
+    <h2>Rättslig grund</h2>
+    <ul>
+      <li><strong>Reklam</strong> – reklam-id och liknande uppgifter används med ditt samtycke där det krävs, till exempel inom EES. Säger du nej kan Google ändå visa annonser som inte är anpassade efter dig, för att finansiera gratisversionen (berättigat intresse).</li>
+      <li><strong>Samtyckesfrågan vid start</strong> – görs för att vi ska kunna fråga om och respektera ditt val (rättslig förpliktelse och berättigat intresse).</li>
+      <li><strong>Vädret och Premium</strong> – behandlas för att ge dig de funktioner du använder (avtal).</li>
+    </ul>
+    <p>Google ansvarar självständigt för sin egen behandling.</p>
+
+    <h2>Lagringstid</h2>
+    <ul>
+      <li>Appens data ligger på telefonen tills du rensar den eller avinstallerar appen.</li>
+      <li>En säkerhetskopia i ditt Google-konto finns kvar tills du tar bort den eller Google raderar den enligt sina regler.</li>
+      <li>Hur länge Google sparar uppgifter från reklam, samtycke och köp bestäms av Google – se <a href="https://policies.google.com/technologies/retention?hl=sv">Googles information om lagring</a>.</li>
+    </ul>
+
+    <h2>Överföring utanför EU/EES</h2>
+    <p>Google kan behandla uppgifter i länder utanför EU/EES, till exempel i USA. Google använder då EU–US Data Privacy Framework, som Google LLC är anslutet till, och EU-kommissionens standardavtalsklausuler. Läs mer om <a href="https://policies.google.com/privacy/frameworks?hl=sv">Googles ramverk för dataöverföring</a>.</p>
 
     <h2>Radera din information</h2>
     <p>Appens data tas bort från telefonen när du avinstallerar appen. En säkerhetskopia i ditt Google-konto kan ligga kvar enligt Googles regler.</p>
 
     <h2>Dina rättigheter</h2>
-    <p>Enligt dataskyddsförordningen (GDPR) har du bland annat rätt att få veta vilka uppgifter som behandlas om dig och att få dem rättade eller raderade. Eftersom Vextab inte tar emot några uppgifter från appen har vi inga sådana uppgifter att lämna ut, rätta eller radera. För uppgifter som Google behandlar vänder du dig till Google.</p>
+    <p>Enligt dataskyddsförordningen (GDPR) har du rätt att få veta vilka uppgifter som behandlas om dig, att få dem rättade eller raderade, att begränsa eller invända mot behandlingen och att när som helst återkalla ditt samtycke. Samtycket till reklam ändrar du i appen under Inställningar → <strong>Integritetsval för reklam</strong>. Vextab tar inte emot några uppgifter från appen. Det vi kan ha är köpen som syns i Google Plays utvecklarkonsol och mejl som du har skickat till oss. För uppgifter som Google behandlar vänder du dig till Google.</p>
     <p>Du kan alltid skriva till oss på <a href="mailto:support@vextab.dev">support@vextab.dev</a>. Du har också rätt att lämna klagomål till Integritetsskyddsmyndigheten (IMY).</p>
 
     <h2>Barn</h2>
@@ -124,6 +144,7 @@
 
     <h2>Kontakt</h2>
     <p>Har du frågor om integritet i appen? Skriv till <a href="mailto:support@vextab.dev">support@vextab.dev</a>.</p>
+    <p>När du mejlar oss använder vi din adress och det du skriver bara för att svara och hjälpa dig (berättigat intresse). Mejlen finns i vår e-post hos Google och raderas senast ett år efter att ärendet är klart.</p>
   </main>
 
   <footer class="site">
